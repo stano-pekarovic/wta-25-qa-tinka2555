@@ -31,8 +31,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      - name: Overiť, že ide o najnovšiu verziu
+        id: latest
+        shell: bash
+        run: |
+          current="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [ "$current" = "$GITHUB_SHA" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo 'Novší commit už existuje. Starší report sa nezverejní.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Zverejniť výsledkovú stránku
         id: deployment
+        if: steps.latest.outputs.publish == 'true'
         uses: actions/deploy-pages@v4
       # Publish the report even when a test finds the training application's bug.
       - name: Výsledok testov aplikácie
