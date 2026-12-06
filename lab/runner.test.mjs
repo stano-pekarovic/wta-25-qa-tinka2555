@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluate,parseCSV} from './run.mjs';
+const base='scenar,suma,ocakavana_doprava\nMalý nákup,20.00,4.90\nVeľký nákup,70.00,0.00\n';
+test('seed passes but does not claim the bug was found',()=>{const r=evaluate(base);assert.equal(r.passed,2);assert.equal(r.ciOk,true);assert.equal(r.found,false)});
+test('a valid boundary test detects the actual application defect',()=>{const r=evaluate(base+'Hranica,50.00,0.00\n');assert.equal(r.found,true);assert.equal(r.failed,1);assert.equal(r.ciOk,false);assert.equal(r.tests[2].actual,490)});
+test('matching the bug is not accepted as a correct expectation',()=>{const r=evaluate(base+'Hranica,50.00,4.90\n');assert.equal(r.status,'invalid');assert.equal(r.found,false);assert.equal(r.ciOk,false)});
+test('near-boundary values behave according to specification',()=>{const r=evaluate(base+'Tesne pod,49.99,4.90\nTesne nad,50.01,0.00\n');assert.equal(r.passed,4);assert.equal(r.failed,0)});
+test('malformed CSV and invalid values get actionable errors',()=>{for(const text of ['', 'zla hlavicka\n',base+'Chyba,abc,0\n',base+'Chyba,-1,4.90\n',base+'Chyba,50,00,0,00\n',base+'"Chýba koniec,50,0']){const r=evaluate(text);assert.equal(r.status,'invalid',text);assert.equal(r.ciOk,false)}});
+test('quoted scenarios, BOM and Windows line endings are supported',()=>{assert.deepEqual(parseCSV('\ufeffa,b,c\r\n"A, B",50.00,0.00\r\n'),[['a','b','c'],['A, B','50.00','0.00']]);assert.equal(evaluate(base+'"Nákup, hranica",50,0\n').found,true)});
+test('invalid rows cannot award a completed mission',()=>{const r=evaluate(base+'Hranica,50,0\nChyba,text,0\n');assert.equal(r.found,false);assert.equal(r.status,'invalid')});

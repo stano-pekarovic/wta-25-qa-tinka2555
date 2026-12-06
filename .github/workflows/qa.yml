@@ -1,0 +1,42 @@
+name: QA misia
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-pages
+  cancel-in-progress: false
+jobs:
+  report:
+    name: Spustiť testy a zverejniť report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Overiť vyhodnocovanie
+        run: node --test lab/runner.test.mjs
+      - name: Spustiť tvoje testy a vytvoriť report
+        id: tests
+        run: node lab/run.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - name: Zverejniť výsledkovú stránku
+        id: deployment
+        uses: actions/deploy-pages@v4
+      # Publish the report even when a test finds the training application's bug.
+      - name: Výsledok testov aplikácie
+        if: steps.tests.outputs.ci_ok != 'true'
+        run: |
+          echo 'Report je zverejnený. Test našiel nesúlad alebo treba opraviť testovacie dáta. Podrobnosti sú na výsledkovej stránke.'
+          exit 1

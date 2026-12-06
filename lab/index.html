@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="sk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>QA Lab · Misia doprava</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="brand" href="./"><span class="brand-icon">✓</span> QA LAB <span class="edition">WTA / 25</span></a><a id="repo" class="repo-link" hidden>Otvoriť repozitár ↗</a></header>
+<main>
+<div class="eyebrow">MALÁ QA MISIA · WTA 25</div>
+<section class="hero"><div><h1 id="headline">Načítavam<br>výsledky testov.</h1><p id="intro" class="lede">Každý push zanechá stopu. Tu uvidíš výsledok svojich testov.</p></div><div class="mission-state" id="missionState" aria-live="polite"><span class="state-icon" id="stateIcon">…</span><strong id="stateTitle">Načítavam report</strong><span id="stateDetail">Automatická kontrola</span></div></section>
+<div id="loadError" class="error-box" role="alert" hidden>Report sa nepodarilo načítať. Po pushnutí chvíľu počkaj a skús obnoviť výsledky.</div>
+<div class="meta" id="meta" hidden><span>Report z commitu <a id="commit"></a></span><span id="time"></span><a id="run" hidden>Technické podrobnosti ↗</a></div>
+<div class="refresh-bar"><span id="refreshStatus" role="status">Po pushnutí chvíľu počkaj. Stránka si nové výsledky načíta sama.</span><button id="refresh" type="button">Obnoviť výsledky</button></div>
+<section class="layout">
+<div class="report-column">
+<section class="panel report-panel" aria-labelledby="reportHeading"><div class="section-top"><div><span class="eyebrow">AUTOMATICKÁ KONTROLA</span><h2 id="reportHeading">Čo zistili tvoje testy</h2></div><span class="file-tag">testy.csv</span></div>
+<div class="stats"><div><strong id="passed">—</strong><span>Prešlo</span></div><div><strong id="failed">—</strong><span>Nesúlad</span></div><div><strong id="total">—</strong><span>Testov spolu</span></div></div>
+<div id="dataErrors" class="error-box" hidden></div>
+<div class="table-scroll"><table><caption class="sr-only">Výsledky testov po poslednom spracovanom pushnutí</caption><thead><tr><th>Scenár / nákup</th><th>Očakávaná<br>doprava</th><th>Skutočná<br>doprava</th><th>Výsledok</th></tr></thead><tbody id="results"></tbody></table></div>
+<div id="interpretation" class="interpretation">Výsledky sa zobrazia po načítaní reportu.</div>
+</section>
+<section class="next-step"><span class="step-icon">+</span><div><h2>Jeden riadok môže odhaliť chybu.</h2><p>Doplň do <code>testy.csv</code> scenár pre nákup presne <b>50 €</b>. Z pravidla odvoď očakávanú dopravu.</p><div class="git-flow"><span>Uprav súbor</span><span>Commit</span><span>Push</span><span>Nový report</span></div><details><summary>Krátka pomôcka k súboru</summary><p>Každý riadok má poradie <code>názov,suma,ocakavana_doprava</code>. Použi čiarky medzi bunkami a bodku v číslach. Existujúce testy ponechaj. Po pushnutí chvíľu počkaj. Táto stránka si nové výsledky načíta sama. Keď v tabuľke uvidíš svoj nový scenár, kontrola je hotová.</p></details></div></section>
+</div>
+<aside>
+<section class="rule"><span class="eyebrow">ČO E-SHOP SĽUBUJE</span><div class="threshold">50<span>€</span></div><h2>Od tejto sumy<br>doprava zadarmo.</h2><p><strong>Vrátane presne 50 €.</strong><br>Pri nižšej sume stojí doprava 4,90 €.</p></section>
+<section class="shop" aria-labelledby="shopHeading"><div class="shop-head"><span class="shop-icon">▤</span><span>MODEL E-SHOPU</span></div><h2 id="shopHeading">Skús si objednávku</h2><p>Over si správanie aplikácie aj ručne.</p><form id="calculator"><label for="amount">Hodnota nákupu (€)</label><div class="input-row"><input id="amount" name="amount" type="number" min="0" max="99999.99" step="0.01" value="20.00" required><button type="submit">Vypočítať</button></div></form><div class="receipt" aria-live="polite"><div><span>Doprava podľa aplikácie</span><strong id="manualActual">4,90 €</strong></div><div><span>Podľa zadania má byť</span><strong id="manualExpected">4,90 €</strong></div><p id="manualVerdict">Pri tejto sume je výsledok správny.</p></div><small>Toto je ručný pokus. Do reportu sa započítajú až testy odoslané cez Git.</small></section>
+</aside>
+</section>
+<footer><span>Women Tester Academy · Git mini misia</span><span>Hraničné hodnoty · očakávaný vs. skutočný výsledok</span></footer>
+</main><script type="module" src="app.mjs"></script></body></html>
