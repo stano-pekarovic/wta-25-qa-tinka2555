@@ -6,8 +6,8 @@ E-shop sľubuje **dopravu zadarmo od 50 € vrátane**. Pri nižšej sume stojí
 
 ## Tvoje odkazy
 
-- [Repozitár](https://github.com/stano-pekarovic/wta-25-git-mini-zadanie)
-- [Výsledková stránka](https://stano-pekarovic.github.io/wta-25-git-mini-zadanie/)
+- [Repozitár](https://github.com/stano-pekarovic/wta-25-qa-tinka2555)
+- [Výsledková stránka](https://stano-pekarovic.github.io/wta-25-qa-tinka2555/)
 
 ## Postup
 
